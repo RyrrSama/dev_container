@@ -14,33 +14,36 @@ The image architecture includes base, development, CUDA development, and CUDA ru
 
 ### Rocky Linux 8
 
-1. `rocky8_base_image`
-2. `rocky8_dev` — inherits from `rocky8_base_image`
-3. `rocky8_cuda_dev` — inherits from `rocky8_dev`
-4. `rocky8_cuda_runtime` — independently inherits from `rocky8_base_image`
+1. `rocky8-base`
+2. `rocky8-dev` — inherits from `rocky8-base`
+3. `rocky8-cuda-dev` — inherits from `rocky8-dev`
+4. `rocky8-cuda-runtime` — independently inherits from `rocky8-base`
 
 ### Rocky Linux 9
 
-1. `rocky9_base_image`
-2. `rocky9_dev` — inherits from `rocky9_base_image`
-3. `rocky9_cuda_dev` — inherits from `rocky9_dev`
-4. `rocky9_cuda_runtime` — independently inherits from `rocky9_base_image`
+1. `rocky9-base`
+2. `rocky9-dev` — inherits from `rocky9-base`
+3. `rocky9-cuda-dev` — inherits from `rocky9-dev`
+4. `rocky9-cuda-runtime` — independently inherits from `rocky9-base`
 
 ### Inheritance Architecture
 
 ```text
-rocky8_base_image
-├── rocky8_dev
-│   └── rocky8_cuda_dev
-└── rocky8_cuda_runtime
+rocky8-base
+├── rocky8-dev
+│   └── rocky8-cuda-dev
+└── rocky8-cuda-runtime
 
-rocky9_base_image
-├── rocky9_dev
-│   └── rocky9_cuda_dev
-└── rocky9_cuda_runtime
+rocky9-base
+├── rocky9-dev
+│   └── rocky9-cuda-dev
+└── rocky9-cuda-runtime
 ```
 
 ## 3. Image Responsibilities
+
+These are design goals; installed packages and compatibility must still be
+verified for each built image.
 
 ### Base Images
 
@@ -145,8 +148,8 @@ Phase 7: Add AI-specific development and runtime images such as PyTorch and Comf
 ## 7. Current Configuration and Validation
 
 The Dockerfiles and shared scripts implement both Rocky image families.
-See [build instructions](docs/docker-notes.md#build-images) and
-[Compose layouts](compose/README.md) for commands.
+See the [user guide](docs/README.md), [build instructions](docs/docker-notes.md#build-images),
+and [Compose layouts](compose/README.md) for commands.
 
 - Base and runtime Compose configurations use the non-root `user` account.
   The development override selects `developer`, a non-root account with
@@ -159,6 +162,43 @@ See [build instructions](docs/docker-notes.md#build-images) and
 - GPU-free CUDA compilation succeeded for both locally built development images
   with an explicitly selected architecture. Runtime packages and actual GPU
   execution still need validation on the relevant images and GPU hosts.
+
+### Progress as of 2026-11-30
+
+- Both Rocky base, development, CUDA development, and CUDA runtime Dockerfiles
+  exist. The CUDA development images inherit from the development images, not
+  directly from the base images.
+- Windows and Linux launchers exist for both development variants and CUDA
+  runtime on each Rocky version. Development launchers use the development
+  override; runtime launchers use `user` and the runtime mounts.
+- Host mount configuration uses `WORKSPACE` instead of the host's `TEMP`
+  variable. `compose/.env` is local and ignored by Git.
+- Four VS Code development profiles exist, one for each Rocky and CUDA
+  development combination. They mount the repository into the container.
+  Their Compose configurations were checked, but opening them in VS Code has
+  not yet been verified.
+- The fixed `NVIDIA_REQUIRE_CUDA` check was removed from the CUDA Compose
+  overlays by request. This does not make an incompatible host driver work.
+- The documentation now includes an overview, file reference, build commands,
+  launch instructions, and Windows/Linux terminal profile guidance.
+- Local base, development, and CUDA development image tags were present at
+  this checkpoint. CUDA runtime image tags were not present; local image state
+  can change.
+
+### Remaining work and cautions
+
+- Build and validate both CUDA runtime images, including their resolved RPMs,
+  application libraries, and whether unwanted NVIDIA driver packages were
+  installed. Test GPU execution on a compatible GPU host.
+- Verify the four VS Code profiles in the Dev Containers extension.
+- Direct `docker run` defaults to root; CUDA command paths are supplied by the
+  Compose overlay, not by the CUDA development Dockerfile.
+- CUDA versions are deliberately unpinned; a rebuild can change the toolkit or
+  runtime version. Check compiler, application, runtime, and host-driver
+  compatibility for the actual images being deployed.
+- The user previously chose to build images personally; do not delete images or
+  start builds without renewed permission.
+- Automated registry publishing and AI-specific images remain future phases.
 
 ## 8. Important Engineering Principles
 
