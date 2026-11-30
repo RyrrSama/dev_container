@@ -1,0 +1,13 @@
+{
+  "name": "Rocky 9 Development",
+  "dockerComposeFile": [
+    "../../compose/base.yml",
+    "../../compose/dev.override.yml",
+    "../../compose/dev.volumes.yml",
+    "../../compose/rocky9.dev.yml",
+    "../workspace.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/workspaces/dev_container",
+  "remoteUser": "developer"
+}

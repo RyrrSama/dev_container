@@ -1,0 +1,14 @@
+{
+  "name": "Rocky 8 CUDA Development",
+  "dockerComposeFile": [
+    "../../compose/base.yml",
+    "../../compose/dev.override.yml",
+    "../../compose/dev.volumes.yml",
+    "../../compose/cuda.dev.yml",
+    "../../compose/rocky8.cuda.dev.yml",
+    "../workspace.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/workspaces/dev_container",
+  "remoteUser": "developer"
+}

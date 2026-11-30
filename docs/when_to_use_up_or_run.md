@@ -1,15 +1,8 @@
-# When to use up or run
+# When to use `up` or `run`
 
-## Use `docker compose up` when
-- You want a container to stay running.
-- You are doing long work sessions.
-- You have multiple services that should start together.
+- Use `run --rm` for a disposable shell or one-off command. The launchers use
+  this mode; bind-mounted host data remains after the container is removed.
+- Use `up` to manage service containers as a Compose project. The container
+  still exits when its configured command exits.
 
-## Use `docker compose run --rm app` when
-- You want a temporary container that is removed automatically.
-- You only need a short shell session.
-- You want changes inside the container to be discarded on exit.
-
-## Quick summary
-- `up` = persistent, managed services.
-- `run --rm` = temporary, one-off container.
+See [Compose: up versus run](compose_up_vs_run.md) for an example.

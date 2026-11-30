@@ -1,0 +1,6 @@
+services:
+  app:
+    image: rocky8-dev:latest # Use the Rocky 8 development image
+    environment:
+      - EASYBUILD_PREFIX=/apps/portable_application/rocky-8
+      - MODULEPATH=/apps/portable_application/rocky-8/modules

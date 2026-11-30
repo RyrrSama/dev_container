@@ -1,0 +1,8 @@
+services:
+  app:
+    volumes:
+      - "${HOST_APPS}:/apps" # Host apps mount
+      - "${HOST_TOOLS}:/tools" # Host tools mount
+      - "${HOST_PROJECTS}:/projects" # Host projects mount
+      - "${DEVELOPMENT}:/home/developer/development" # Host development mount
+      - "${WORKSPACE}:/home/developer/workspace" # Host temp mount

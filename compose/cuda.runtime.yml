@@ -1,0 +1,7 @@
+services:
+  app:
+    hostname: cuda-runtime-container # Set a custom hostname for the container
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/cuda/lib64
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility

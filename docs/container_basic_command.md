@@ -2,7 +2,7 @@
 
 ## Run a container (interactive shell)
 ```bash
-docker run --rm -it --name rocky8-test rocky8-dev:latest /bin/bash
+docker run --rm -it --user developer --name rocky8-test rocky8-cuda-dev:latest /bin/bash
 ```
 
 ## Check inside the container
@@ -11,14 +11,15 @@ python3 --version
 id
 ```
 
-## Run container with SSH enabled
-```bash
-docker run --rm -it -p 2222:22 --name rocky8-test rocky8-dev:latest /bin/bash -lc "sshd; sleep infinity"
-```
+## SSH access
 
-## SSH into the container
+SSH is not started automatically. Before using it, provision an authorized key,
+ensure the account is permitted to log in, generate SSH host keys, start `sshd`,
+and publish port 22. Password-based SSH and root SSH login are disabled.
+After provisioning, connect with:
+
 ```bash
-ssh pipeline@localhost -p 2222
+ssh developer@localhost -p 2222
 ```
 
 ## List running containers
@@ -48,5 +49,5 @@ docker images
 
 ## Remove an image
 ```bash
-docker rmi rocky8-dev:latest
+docker rmi rocky8-cuda-dev:latest
 ```
